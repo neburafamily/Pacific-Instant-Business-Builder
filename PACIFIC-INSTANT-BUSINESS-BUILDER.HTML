@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pacific Instant Business Builder – Smart Affiliate App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #001F3F;          /* Deep ocean */
+      --bg-soft: #012A55;
+      --card: rgba(255, 255, 255, 0.04);
+      --accent: #2ECC71;      /* Palm green */
+      --accent-alt: #FF6F61;  /* Coral */
+      --accent-soft: rgba(255, 111, 97, 0.25);
+      --text: #F4EBD0;        /* Sand */
+      --muted: #C8C2B3;
+      --border: rgba(255, 255, 255, 0.12);
+      --danger: #f97373;
+      --pattern: repeating-linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.04) 0,
+        rgba(255, 255, 255, 0.04) 6px,
+        transparent 6px,
+        transparent 12px
+      );
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(0, 31, 63, 0.98), rgba(1, 42, 85, 0.98)),
+        var(--pattern);
+      background-size: cover;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 32px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .app-shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .glass-card {
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.7);
+      padding: 18px 18px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0 0, rgba(255, 111, 97, 0.18), transparent 55%),
+        radial-gradient(circle at 100% 0, rgba(46, 204, 113, 0.18), transparent 55%);
+      opacity: 0.9;
+      filter: blur(18px);
+      pointer-events: none;
+    }
+
+    .glass-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: conic-gradient(
+        from 210deg,
+        #FF6F61,
+        #FF6F61,
+        #2ECC71,
+        #0E7C7B,
+        #FF6F61
+      );
+      padding: 2px;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.9),
+        0 12px 30px rgba(0, 0, 0, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: radial-gradient(circle at 30% 0, #FF6F61, #8B5E3C);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #F4EBD0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .brand-text-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #F4EBD0;
+    }
+
+    .brand-text-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .badge {
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: var(--muted);
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    .badge-success {
+      border-color: var(--accent);
+      color: #CFF9D9;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+      font-size: 11px;
+      color: var(--muted);
+      backdrop-filter: blur(12px);
+    }
+
+    .chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(46, 204, 113, 0.35);
+    }
+
+    .chip-pill {
+      border-radius: 999px;
+      padding: 4px 9px;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .title-block {
+      margin-bottom: 14px;
+    }
+
+    .title-main {
+      font-size: 22px;
+      font-weight: 650;
+      letter-spacing: 0.02em;
+      color: #FDF7E3;
+      margin-bottom: 4px;
+    }
+
+    .title-highlight {
+      background: linear-gradient(to right, #FF6F61, #FFD166, #2ECC71);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .title-sub {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 420px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      color: #F4EBD0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .field-label small {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .input,
+    .textarea,
+    .select {
+      width: 100%;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(0, 0, 0, 0.55);
+      color: var(--text);
+      padding: 8px 12px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease,
+        background 0.15s ease;
+    }
+
+    .textarea {
+      border-radius: 14px;
+      min-height: 70px;
+      resize: vertical;
+      line-height: 1.4;
+    }
+
+    .input:focus,
+    .textarea:focus,
+    .select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(46, 204, 113, 0.5);
+      background: rgba(0, 0, 0, 0.7);
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 4px;
+    }
+
+    .btn-primary {
+      border-radius: 999px;
+      border: none;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      background: linear-gradient(135deg, #2ECC71, #0E7C7B);
+      color: #001F3F;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 14px 35px rgba(46, 204, 113, 0.55);
+    }
+
+    .btn-primary span.icon {
+      font-size: 15px;
+    }
+
+    .btn-secondary {
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 7px 13px;
+      font-size: 12px;
+      cursor: pointer;
+      background: rgba(0, 0, 0, 0.5);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-text {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .status-text strong {
+      color: #CFF9D9;
+      font-weight: 500;
+    }
+
+    .status-text.error strong {
+      color: var(--danger);
+    }
+
+    /* Preview side */
+
+    .preview-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      height: 100%;
+    }
+
+    .preview-card {
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 26px;
+      border: 1px solid var(--border);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.7);
+      padding: 14px 14px 16px;
+      position: relative;
+      overflow: hidden;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .preview-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 100% 0, rgba(255, 111, 97, 0.18), transparent 55%),
+        radial-gradient(circle at 0 100%, rgba(46, 204, 113, 0.18), transparent 55%);
+      opacity: 0.9;
+      filter: blur(18px);
+      pointer-events: none;
+    }
+
+    .preview-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      height: 100%;
+    }
+
+    .preview-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .preview-pill {
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .preview-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .preview-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: #F4EBD0;
+    }
+
+    .preview-device {
+      border-radius: 18px;
+      background: linear-gradient(to bottom, #012A55, #001F3F);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9);
+      padding: 10px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .preview-device-bar {
+      display: flex;
+      justify-content: center;
+      padding-bottom: 6px;
+    }
+
+    .preview-device-notch {
+      width: 80px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.7);
+    }
+
+    .preview-iframe-shell {
+      flex: 1;
+      border-radius: 14px;
+      overflow: auto;
+      background: #001326;
+      border: 1px solid rgba(0, 0, 0, 0.8);
+    }
+
+    .preview-content {
+      padding: 14px 12px 18px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #F4EBD0;
+    }
+
+    .preview-content h1 {
+      font-size: 18px;
+      margin: 0 0 6px;
+    }
+
+    .preview-content p {
+      margin: 4px 0;
+      color: #E3D9C4;
+    }
+
+    .preview-content ul {
+      padding-left: 18px;
+      margin: 4px 0;
+    }
+
+    .preview-content li {
+      margin: 2px 0;
+    }
+
+    .preview-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #FF6F61, #FF8A7A);
+      color: #001F3F;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      margin-top: 8px;
+    }
+
+    .preview-footer {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .code-card {
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 10px 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .code-title {
+      font-size: 12px;
+      color: #F4EBD0;
+    }
+
+    .code-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .code-area {
+      width: 100%;
+      min-height: 120px;
+      max-height: 220px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 0, 0, 0.9);
+      background: #000814;
+      color: #F4EBD0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        "Liberation Mono", "Courier New", monospace;
+      font-size: 11px;
+      padding: 8px;
+      resize: vertical;
+      overflow: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- LEFT: Builder -->
+    <div class="glass-card">
+      <div class="glass-inner">
+        <div class="header-row">
+          <div class="brand">
+            <div class="brand-logo">
+              <div class="brand-logo-inner">PI</div>
+            </div>
+            <div>
+              <div class="brand-text-title">Pacific Instant Builder</div>
+              <div class="brand-text-sub">Ocean-rooted, affiliate-ready landing pages in seconds</div>
+            </div>
+          </div>
+          <div class="badge badge-success">Local • No backend</div>
+        </div>
+
+        <div class="chip-row">
+          <div class="chip">
+            <span class="chip-dot"></span>
+            <span>AI-ready structure – plug in your own model/API later</span>
+          </div>
+          <div class="chip-pill">Pacific island theme</div>
+          <div class="chip-pill">Affiliate CTAs wired</div>
+        </div>
+
+        <div class="title-block">
+          <div class="title-main">
+            Build a <span class="title-highlight">Pacific-branded</span> business page with your affiliate link.
+          </div>
+          <div class="title-sub">
+            Describe your niche, audience, and offer. We fill a full landing page template and give you the HTML.
+          </div>
+        </div>
+
+        <form id="builderForm" onsubmit="event.preventDefault(); generateSite();">
+          <div class="form-grid form-grid-2">
+            <div class="field">
+              <label class="field-label">
+                <span>Business / Brand name</span>
+                <small>Optional</small>
+              </label>
+              <input
+                type="text"
+                id="businessName"
+                class="input"
+                placeholder="e.g. Pacific Flow Studio"
+              />
+            </div>
+
+            <div class="field">
+              <label class="field-label">
+                <span>Primary audience</span>
+                <small>Who is this for?</small>
+              </label>
+              <input
+                type="text"
+                id="audience"
+                class="input"
+                placeholder="e.g. Pacific creatives, coaches, youth"
+              />
+            </div>
+          </div>
+
+          <div class="form-grid form-grid-2">
+            <div class="field">
+              <label class="field-label">
+                <span>Main offer type</span>
+                <small>Choose focus</small>
+              </label>
+              <select id="offerType" class="select">
+                <option value="services">Services / Coaching</option>
+                <option value="digital-products">Digital products</option>
+                <option value="affiliate-hub">Affiliate hub</option>
+                <option value="membership">Membership / Community</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="field-label">
+                <span>Voice & tone</span>
+                <small>Style</small>
+              </label>
+              <select id="tone" class="select">
+                <option value="friendly">Friendly & supportive</option>
+                <option value="professional">Professional & direct</option>
+                <option value="spiritual">Spiritual & grounded</option>
+                <option value="pacific">Pacific, warm & cultural</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label class="field-label">
+                <span>Niche / focus</span>
+                <small>What problem do you solve?</small>
+              </label>
+              <textarea
+                id="niche"
+                class="textarea"
+                placeholder="e.g. Helping Pacific creatives turn their art, music, and stories into online income."
+              ></textarea>
+              <div class="hint">
+                This becomes the heart of your hero, benefits, and story sections.
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label class="field-label">
+                <span>Main affiliate link</span>
+                <small>Required</small>
+              </label>
+              <input
+                type="url"
+                id="affiliateLink"
+                class="input"
+                placeholder="https://your-affiliate-link.com"
+                required
+              />
+              <div class="hint">
+                Used for all primary CTAs and the “Recommended platform” section.
+              </div>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button type="submit" class="btn-primary">
+              <span class="icon">🌊</span>
+              <span>Generate Pacific landing page</span>
+            </button>
+            <button type="button" class="btn-secondary" onclick="resetForm();">
+              Reset
+            </button>
+            <div id="status" class="status-text">
+              <strong>Ready.</strong> Fill in your details and click generate.
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- RIGHT: Preview + Code -->
+    <div class="preview-shell">
+      <div class="preview-card">
+        <div class="preview-inner">
+          <div class="preview-header-row">
+            <div class="preview-pill">
+              <span class="preview-pill-dot"></span>
+              <span>Live preview</span>
+            </div>
+            <div class="preview-title" id="previewTitle">
+              Waiting for your first Pacific build…
+            </div>
+          </div>
+
+          <div class="preview-device">
+            <div class="preview-device-bar">
+              <div class="preview-device-notch"></div>
+            </div>
+            <div class="preview-iframe-shell">
+              <div id="preview" class="preview-content">
+                <h1>Pacific Instant Builder</h1>
+                <p>
+                  Your generated Pacific landing page will appear here as soon as you click
+                  <strong>Generate Pacific landing page</strong>.
+                </p>
+                <p>This prototype:</p>
+                <ul>
+                  <li>Uses a Pacific island–inspired theme</li>
+                  <li>Fills a full landing page template with your inputs</li>
+                  <li>Injects your affiliate link into CTAs</li>
+                </ul>
+                <a href="#" class="preview-cta" onclick="return false;">
+                  Example CTA (disabled)
+                </a>
+                <div class="preview-footer">
+                  Later, you can connect this builder to an AI API to generate deeper,
+                  fully dynamic content and multiple templates.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-card">
+        <div class="code-header">
+          <div class="code-title">Generated HTML code</div>
+          <div class="code-actions">
+            <button class="btn-secondary" type="button" onclick="copyCode();">
+              Copy code
+            </button>
+            <button class="btn-secondary" type="button" onclick="downloadCode();">
+              Download .html
+            </button>
+          </div>
+        </div>
+        <textarea id="codeOutput" class="code-area" readonly></textarea>
+        <div class="hint">
+          Paste this into any HTML file, upload to your host, or drop into your own web app builder.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEMPLATE: Pacific Landing Page -->
+  <template id="landingTemplate">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{businessName}} – Pacific Landing Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #001F3F;
+      --accent: #2ECC71;
+      --accent-soft: rgba(46, 204, 113, 0.18);
+      --accent-alt: #FF6F61;
+      --text: #F4EBD0;
+      --muted: #C8C2B3;
+      --card: rgba(0, 0, 0, 0.55);
+      --border: rgba(255, 255, 255, 0.18);
+      --pattern: repeating-linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.04) 0,
+        rgba(255, 255, 255, 0.04) 6px,
+        transparent 6px,
+        transparent 12px
+      );
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(0, 31, 63, 0.98), rgba(1, 42, 85, 0.98)),
+        var(--pattern);
+      color: var(--text);
+    }
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .hero {
+      padding: 24px 18px 32px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    @media (min-width: 768px) {
+      .hero {
+        padding: 32px 24px 40px;
+      }
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(0, 0, 0, 0.5);
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 10px;
+    }
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    h1 {
+      font-size: 28px;
+      line-height: 1.1;
+      margin: 0 0 8px;
+    }
+    @media (min-width: 768px) {
+      h1 {
+        font-size: 36px;
+      }
+    }
+    .highlight {
+      background: linear-gradient(to right, #FF6F61, #FFD166, #2ECC71);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .hero-sub {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 16px;
+    }
+    .hero-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .hero-meta strong {
+      color: var(--text);
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .btn-primary {
+      border-radius: 999px;
+      border: none;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      background: linear-gradient(135deg, #2ECC71, #0E7C7B);
+      color: #001F3F;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      box-shadow: 0 14px 35px rgba(46, 204, 113, 0.55);
+    }
+    .btn-secondary {
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 8px 14px;
+      font-size: 12px;
+      cursor: pointer;
+      background: rgba(0, 0, 0, 0.5);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .section {
+      padding: 0 18px 24px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    @media (min-width: 768px) {
+      .section {
+        padding: 0 24px 28px;
+      }
+    }
+    .section-title {
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: var(--accent-alt);
+      letter-spacing: 0.5px;
+    }
+    .section-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+    @media (min-width: 768px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .card {
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.55);
+      padding: 12px 12px 14px;
+      font-size: 13px;
+      background-image: var(--pattern);
+      background-size: 220px;
+      background-blend-mode: overlay;
+    }
+    .card h3 {
+      font-size: 14px;
+      margin: 0 0 4px;
+    }
+    .card p {
+      margin: 4px 0;
+      color: #E3D9C4;
+    }
+    ul {
+      padding-left: 18px;
+      margin: 4px 0;
+    }
+    li {
+      margin: 2px 0;
+    }
+    .tool-card {
+      border-radius: 18px;
+      border: 1px dashed rgba(255, 255, 255, 0.35);
+      background: rgba(0, 0, 0, 0.55);
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+    .tool-card a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .footer {
+      padding: 16px 18px 24px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      border-top: 1px solid rgba(0, 0, 0, 0.7);
+      margin-top: auto;
+      background: rgba(0, 0, 0, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main>
+      <section class="hero">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          <span>Built with Pacific Instant Builder</span>
+        </div>
+        <h1>
+          {{businessName}}:
+          <span class="highlight">a Pacific-rooted way for {{audience}} to launch online.</span>
+        </h1>
+        <p class="hero-sub">
+          {{niche}}
+        </p>
+        <p class="hero-meta">
+          <strong>Offer focus:</strong> {{offerLabel}} · <strong>Voice:</strong> {{tone}}<br />
+          {{toneTagline}}
+        </p>
+        <div class="cta-row">
+          <a href="{{affiliateLink}}" class="btn-primary" target="_blank" rel="noopener">
+            <span>Start now with our recommended platform</span>
+          </a>
+          <a href="#how-it-works" class="btn-secondary">
+            <span>See how this works</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section" id="how-it-works">
+        <h2 class="section-title">How this page helps you launch fast</h2>
+        <p class="section-sub">
+          This layout is designed for Pacific creators and entrepreneurs who want clarity, trust, and a clear next step—
+          without needing a complex funnel.
+        </p>
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>01 • Clarity for your people</h3>
+            <p>
+              We speak directly to {{audience}}, naming their goals and challenges in simple, grounded language.
+            </p>
+            <ul>
+              <li>Clear promise in the hero section</li>
+              <li>Short explanation of your niche and focus</li>
+              <li>Simple, visible next step</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>02 • Built for action</h3>
+            <p>
+              Every section gently points toward your main call-to-action, powered by your affiliate link.
+            </p>
+            <ul>
+              <li>Primary CTA button above the fold</li>
+              <li>Reinforced benefits and outcomes</li>
+              <li>Tool recommendation that links to your affiliate</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Who this is perfect for</h2>
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>{{audience}}</h3>
+            <p>
+              If you’ve been wanting to launch but feel overwhelmed by tech, funnels, or “perfect” branding,
+              this layout gives you a clean, focused starting point rooted in Pacific warmth.
+            </p>
+          </div>
+          <div class="card">
+            <h3>What you can offer here</h3>
+            <p>
+              Use this page to introduce your main offer, share a short story, and invite people to take
+              the next step with you.
+            </p>
+            <ul>
+              <li>Book a call or session</li>
+              <li>Download a starter resource</li>
+              <li>Sign up through your affiliate platform</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Recommended platform (affiliate)</h2>
+        <p class="section-sub">
+          This is the tool we suggest for getting started quickly. When visitors sign up through this link,
+          you may earn a commission at no extra cost to them.
+        </p>
+        <div class="tool-card">
+          <strong>Start with our recommended platform →</strong><br />
+          Launch your account, set up your first offer, and connect this page in just a few steps.<br />
+          <br />
+          <a href="{{affiliateLink}}" target="_blank" rel="noopener">
+            Open the recommended platform (affiliate link)
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      © {{year}} {{businessName}}. Built with a Pacific island–inspired, mobile-first layout so you can launch fast and grow over time.
+    </footer>
+  </div>
+</body>
+</html>
+  </template>
+
+  <script>
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function generateSite() {
+      const businessName =
+        document.getElementById("businessName").value.trim() ||
+        "Pacific Instant Studio";
+      const audience =
+        document.getElementById("audience").value.trim() ||
+        "Pacific creators and entrepreneurs";
+      const niche =
+        document.getElementById("niche").value.trim() ||
+        "Helping Pacific people turn their skills, stories, and culture into sustainable online income.";
+      const offerType = document.getElementById("offerType").value;
+      const tone = document.getElementById("tone").value;
+      const affiliateLink = document.getElementById("affiliateLink").value.trim();
+
+      const statusEl = document.getElementById("status");
+      if (!affiliateLink) {
+        statusEl.classList.add("error");
+        statusEl.innerHTML =
+          '<strong>Missing affiliate link.</strong> Please add your main affiliate URL.';
+        return;
+      } else {
+        statusEl.classList.remove("error");
+      }
+
+      const toneTaglines = {
+        friendly: "Warm, simple, and human—like a conversation on the maneaba.",
+        professional: "Clear, confident, and focused on results for your people.",
+        spiritual: "Grounded, intentional, and aligned with the deeper purpose of your work.",
+        pacific: "Rooted in ocean, culture, and community—honouring where you come from.",
+      };
+
+      const offerLabelMap = {
+        "services": "Done-with-you services & coaching",
+        "digital-products": "Digital products & templates",
+        "affiliate-hub": "Curated affiliate tools & resources",
+        "membership": "Membership, community, and ongoing support",
+      };
+
+      const offerLabel = offerLabelMap[offerType] || "Online offers";
+
+      // Fill template
+      const template = document.getElementById("landingTemplate").innerHTML;
+      const year = new Date().getFullYear().toString();
+
+      const filled = template
+        .replace(/{{businessName}}/g, businessName)
+        .replace(/{{audience}}/g, audience)
+        .replace(/{{niche}}/g, niche)
+        .replace(/{{offerLabel}}/g, offerLabel)
+        .replace(/{{tone}}/g, tone)
+        .replace(/{{toneTagline}}/g, toneTaglines[tone] || "")
+        .replace(/{{affiliateLink}}/g, affiliateLink)
+        .replace(/{{year}}/g, year);
+
+      // Update preview (simple summary)
+      const preview = document.getElementById("preview");
+      preview.innerHTML = `
+        <h1>${escapeHtml(businessName)}</h1>
+        <p>${escapeHtml(niche)}</p>
+        <p><strong>Audience:</strong> ${escapeHtml(audience)}</p>
+        <p><strong>Offer focus:</strong> ${escapeHtml(offerLabel)}</p>
+        <a href="${affiliateLink}" class="preview-cta" target="_blank" rel="noopener">
+          Start now with our recommended platform
+        </a>
+        <div class="preview-footer">
+          This is a live preview summary. Scroll down in the code panel to see the full Pacific landing page HTML.
+        </div>
+      `;
+
+      document.getElementById("previewTitle").textContent =
+        "Pacific landing page generated • Scroll & test your CTA";
+
+      // Put full HTML into textarea
+      const codeOutput = document.getElementById("codeOutput");
+      codeOutput.value = filled;
+
+      statusEl.innerHTML =
+        '<strong>Done.</strong> Preview updated and full Pacific HTML generated below.';
+    }
+
+    function resetForm() {
+      document.getElementById("builderForm").reset();
+      document.getElementById("status").classList.remove("error");
+      document.getElementById("status").innerHTML =
+        "<strong>Reset.</strong> Fill in your details and click generate.";
+      document.getElementById("preview").innerHTML = `
+        <h1>Pacific Instant Builder</h1>
+        <p>Your generated Pacific landing page will appear here as soon as you click <strong>Generate Pacific landing page</strong>.</p>
+        <p>This prototype:</p>
+        <ul>
+          <li>Uses a Pacific island–inspired theme</li>
+          <li>Fills a full landing page template with your inputs</li>
+          <li>Injects your affiliate link into CTAs</li>
+        </ul>
+        <a href="#" class="preview-cta" onclick="return false;">
+          Example CTA (disabled)
+        </a>
+        <div class="preview-footer">
+          Later, you can connect this builder to an AI API to generate deeper, fully dynamic content.
+        </div>
+      `;
+      document.getElementById("previewTitle").textContent =
+        "Waiting for your first Pacific build…";
+      document.getElementById("codeOutput").value = "";
+    }
+
+    function copyCode() {
+      const codeOutput = document.getElementById("codeOutput");
+      if (!codeOutput.value.trim()) return;
+      codeOutput.select();
+      codeOutput.setSelectionRange(0, 999999);
+      document.execCommand("copy");
+      const statusEl = document.getElementById("status");
+      statusEl.classList.remove("error");
+      statusEl.innerHTML =
+        "<strong>Copied.</strong> Paste the Pacific HTML into your editor or host.";
+    }
+
+    function downloadCode() {
+      const codeOutput = document.getElementById("codeOutput");
+      if (!codeOutput.value.trim()) return;
+      const blob = new Blob([codeOutput.value], { type: "text/html" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "pacific-landing-page.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      const statusEl = document.getElementById("status");
+      statusEl.classList.remove("error");
+      statusEl.innerHTML =
+        "<strong>Downloaded.</strong> Open the file in your browser or upload it to your host.";
+    }
+  </script>
+</body>
+</html>
